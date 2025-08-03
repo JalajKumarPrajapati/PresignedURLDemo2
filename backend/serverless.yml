@@ -1,0 +1,22 @@
+service: presigned-url-backend
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: ap-south-1
+  iam:
+    role:
+      statements:
+        - Effect: "Allow"
+          Action:
+            - "s3:PutObject"
+          Resource: "arn:aws:s3:::presignedurl2704/*"
+
+functions:
+  getPresignedUrl:
+    handler: handler.getPresignedUrl
+    events:
+      - http:
+          path: presigned-url
+          method: post
+          cors: true
